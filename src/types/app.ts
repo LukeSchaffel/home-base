@@ -2,6 +2,7 @@ import type { Tables, TablesInsert, TablesUpdate, Enums } from './database'
 
 // ── Profiles ──
 export type Profile = Tables<'profiles'>
+export type ProfileUpdate = TablesUpdate<'profiles'>
 
 // ── Households ──
 export type Household = Tables<'households'>

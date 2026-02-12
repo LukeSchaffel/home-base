@@ -5,7 +5,7 @@ import {
   Outlet,
   useLocation,
 } from "@tanstack/react-router";
-import { Home, LogOut, Package, ShoppingCart, Users } from "lucide-react";
+import { Home, LogOut, Megaphone, Package, ShoppingCart, Users } from "lucide-react";
 import { AuthProvider, useAuth } from "@/contexts/auth";
 import {
   HouseholdProvider,
@@ -40,6 +40,7 @@ const NAV_ITEMS = [
   { to: "/" as const, label: "Home", icon: Home },
   { to: "/supplies" as const, label: "Supplies", icon: Package },
   { to: "/shopping" as const, label: "Shopping", icon: ShoppingCart },
+  { to: "/announcements" as const, label: "Announcements", icon: Megaphone },
   { to: "/family" as const, label: "Family", icon: Users },
 ];
 

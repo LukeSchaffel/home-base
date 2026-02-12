@@ -17,6 +17,10 @@ export type SupplyUpdate = TablesUpdate<'supplies'>
 export type SupplyStatus = Enums<'supply_status'>
 export type SupplyCategory = Tables<'supply_categories'>
 
+// ── Announcements ──
+export type Announcement = Tables<'announcements'>
+export type AnnouncementInsert = TablesInsert<'announcements'>
+
 // ── Invites ──
 export type HouseholdInvite = Tables<'household_invites'>
 export type HouseholdInviteInsert = TablesInsert<'household_invites'>

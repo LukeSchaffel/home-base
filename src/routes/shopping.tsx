@@ -126,7 +126,7 @@ function ShoppingListCard({
     setIsRenaming(false)
   }
 
-  function handleHeaderClick(e: React.MouseEvent) {
+  function handleHeaderClick() {
     // Only expand when collapsed; don't interfere with interactive elements
     if (!isExpanded) {
       onExpand()

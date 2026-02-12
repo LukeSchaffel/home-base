@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TasksRouteImport } from './routes/tasks'
 import { Route as SuppliesRouteImport } from './routes/supplies'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as ShoppingRouteImport } from './routes/shopping'
@@ -20,6 +21,11 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthSetPasswordRouteImport } from './routes/auth.set-password'
 import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
 
+const TasksRoute = TasksRouteImport.update({
+  id: '/tasks',
+  path: '/tasks',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SuppliesRoute = SuppliesRouteImport.update({
   id: '/supplies',
   path: '/supplies',
@@ -80,6 +86,7 @@ export interface FileRoutesByFullPath {
   '/shopping': typeof ShoppingRoute
   '/signup': typeof SignupRoute
   '/supplies': typeof SuppliesRoute
+  '/tasks': typeof TasksRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/set-password': typeof AuthSetPasswordRoute
 }
@@ -92,6 +99,7 @@ export interface FileRoutesByTo {
   '/shopping': typeof ShoppingRoute
   '/signup': typeof SignupRoute
   '/supplies': typeof SuppliesRoute
+  '/tasks': typeof TasksRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/set-password': typeof AuthSetPasswordRoute
 }
@@ -105,6 +113,7 @@ export interface FileRoutesById {
   '/shopping': typeof ShoppingRoute
   '/signup': typeof SignupRoute
   '/supplies': typeof SuppliesRoute
+  '/tasks': typeof TasksRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/set-password': typeof AuthSetPasswordRoute
 }
@@ -119,6 +128,7 @@ export interface FileRouteTypes {
     | '/shopping'
     | '/signup'
     | '/supplies'
+    | '/tasks'
     | '/auth/callback'
     | '/auth/set-password'
   fileRoutesByTo: FileRoutesByTo
@@ -131,6 +141,7 @@ export interface FileRouteTypes {
     | '/shopping'
     | '/signup'
     | '/supplies'
+    | '/tasks'
     | '/auth/callback'
     | '/auth/set-password'
   id:
@@ -143,6 +154,7 @@ export interface FileRouteTypes {
     | '/shopping'
     | '/signup'
     | '/supplies'
+    | '/tasks'
     | '/auth/callback'
     | '/auth/set-password'
   fileRoutesById: FileRoutesById
@@ -156,12 +168,20 @@ export interface RootRouteChildren {
   ShoppingRoute: typeof ShoppingRoute
   SignupRoute: typeof SignupRoute
   SuppliesRoute: typeof SuppliesRoute
+  TasksRoute: typeof TasksRoute
   AuthCallbackRoute: typeof AuthCallbackRoute
   AuthSetPasswordRoute: typeof AuthSetPasswordRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/tasks': {
+      id: '/tasks'
+      path: '/tasks'
+      fullPath: '/tasks'
+      preLoaderRoute: typeof TasksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/supplies': {
       id: '/supplies'
       path: '/supplies'
@@ -244,6 +264,7 @@ const rootRouteChildren: RootRouteChildren = {
   ShoppingRoute: ShoppingRoute,
   SignupRoute: SignupRoute,
   SuppliesRoute: SuppliesRoute,
+  TasksRoute: TasksRoute,
   AuthCallbackRoute: AuthCallbackRoute,
   AuthSetPasswordRoute: AuthSetPasswordRoute,
 }

@@ -31,3 +31,12 @@ export type ShoppingList = Tables<'shopping_lists'>
 export type ShoppingListInsert = TablesInsert<'shopping_lists'>
 export type ShoppingListItem = Tables<'shopping_list_items'>
 export type ShoppingListItemInsert = TablesInsert<'shopping_list_items'>
+
+// ── Tasks ──
+export type Task = Tables<'tasks'>
+export type TaskInsert = TablesInsert<'tasks'>
+export type TaskUpdate = TablesUpdate<'tasks'>
+export type TaskAssignment = Tables<'task_assignments'>
+export type TaskAssignmentInsert = TablesInsert<'task_assignments'>
+export type TaskCompletion = Tables<'task_completions'>
+export type TaskCompletionInsert = TablesInsert<'task_completions'>

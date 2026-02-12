@@ -5,6 +5,7 @@ import {
   ShoppingCart,
   AlertTriangle,
   CircleAlert,
+  ClipboardCheck,
   Megaphone,
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -13,6 +14,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useSupplies } from "@/features/supplies/supplies.queries";
 import { useShoppingLists } from "@/features/shopping/shopping.queries";
 import { useRecentAnnouncements } from "@/features/announcements/announcements.queries";
+import { useDueAndOverdueTasks } from "@/features/tasks/tasks.queries";
+import { TaskDueBadge } from "@/features/tasks/components/task-due-badge";
 import { useHousehold } from "@/features/household/household.context";
 import { SupplyStatusBadge } from "@/features/supplies/components/supply-status-badge";
 
@@ -26,9 +29,11 @@ function DashboardPage() {
   const { data: shoppingLists, isLoading: listsLoading } = useShoppingLists();
   const { data: recentAnnouncements, isLoading: announcementsLoading } =
     useRecentAnnouncements(5);
+  const { data: dueTasks, isLoading: tasksLoading } =
+    useDueAndOverdueTasks(5);
 
   const isLoading =
-    householdLoading || suppliesLoading || listsLoading || announcementsLoading;
+    householdLoading || suppliesLoading || listsLoading || announcementsLoading || tasksLoading;
 
   const lowSupplies = supplies?.filter((s) => s.status === "low") ?? [];
   const outSupplies = supplies?.filter((s) => s.status === "out") ?? [];
@@ -201,15 +206,45 @@ function DashboardPage() {
           </CardContent>
         </Card>
 
-        {/* Placeholder 1 */}
+        {/* Tasks Due */}
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium">Coming soon</CardTitle>
+            <div className="flex items-center justify-between">
+              <CardTitle className="flex items-center gap-2 text-sm font-medium">
+                <ClipboardCheck className="h-4 w-4 text-muted-foreground" />
+                Tasks Due
+              </CardTitle>
+              <Button
+                variant="ghost"
+                size="sm"
+                className="h-7 px-2 text-xs"
+                asChild
+              >
+                <Link to="/tasks">View all</Link>
+              </Button>
+            </div>
           </CardHeader>
           <CardContent>
-            <p className="text-sm text-muted-foreground py-4 text-center">
-              More features here.
-            </p>
+            {dueTasks && dueTasks.length > 0 ? (
+              <div className="space-y-2">
+                {dueTasks.map((task) => (
+                  <Link
+                    key={task.id}
+                    to="/tasks"
+                    className="flex items-center justify-between gap-2 rounded-md border p-2.5 transition-colors hover:bg-accent/50"
+                  >
+                    <span className="font-medium truncate text-sm">
+                      {task.name}
+                    </span>
+                    <TaskDueBadge task={task} />
+                  </Link>
+                ))}
+              </div>
+            ) : (
+              <p className="text-sm text-muted-foreground py-4 text-center">
+                All caught up!
+              </p>
+            )}
           </CardContent>
         </Card>
 
